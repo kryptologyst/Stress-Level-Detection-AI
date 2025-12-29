@@ -1,0 +1,78 @@
+# Default configuration for stress detection training
+
+# Model configuration
+model:
+  name: "emotion_bert"  # emotion_bert, clinical_bert, ensemble
+  max_length: 512
+  dropout_rate: 0.1
+  num_stress_classes: 3
+  num_emotion_classes: 6
+
+# Training configuration
+training:
+  batch_size: 16
+  learning_rate: 2e-5
+  num_epochs: 10
+  weight_decay: 0.01
+  warmup_steps: 100
+  gradient_clip_norm: 1.0
+  
+  # Loss weights
+  stress_weight: 1.0
+  emotion_weight: 0.5
+  intensity_weight: 0.3
+
+# Data configuration
+data:
+  num_samples: 1000
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  random_seed: 42
+  
+  # Data augmentation
+  augmentation:
+    enabled: false
+    max_augmentations: 3
+
+# Evaluation configuration
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - auc_roc
+    - auc_pr
+    - confusion_matrix
+    - calibration_curve
+  
+  # Calibration
+  calibration:
+    n_bins: 10
+    plot_calibration: true
+
+# Privacy and safety
+privacy:
+  enable_deid: true
+  use_presidio: true
+  log_safe_only: true
+  
+# Logging and saving
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  save_predictions: false  # Never save actual predictions with PHI
+  
+# Paths
+paths:
+  data_dir: "data"
+  model_dir: "models"
+  results_dir: "results"
+  assets_dir: "assets"
+
+# Device configuration
+device:
+  auto_detect: true
+  force_cpu: false
+  mixed_precision: false
